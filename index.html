@@ -30,6 +30,7 @@
     }
   }
   * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; overflow-x: hidden; width: 100%; }
   body {
     margin: 0;
     background: var(--ground);
@@ -134,7 +135,10 @@
     <p class="note" style="margin:0;">Samuel 개인 미니앱 통합 포털입니다. 아이디와 비밀번호를 입력해 들어가세요.</p>
     <form id="loginForm" style="display:flex;flex-direction:column;gap:10px;">
       <input class="input" id="userId" type="text" placeholder="ID" autocomplete="username" required>
-      <input class="input" id="userPw" type="password" placeholder="Password" autocomplete="current-password" required>
+      <div style="position:relative;display:flex;align-items:center;">
+        <input class="input" id="userPw" type="password" placeholder="Password (15자, 소문자)" autocomplete="current-password" style="padding-right:64px;" required>
+        <button type="button" id="togglePw" style="position:absolute;right:8px;border:0;background:transparent;color:var(--quiet);font:inherit;font-size:13px;font-weight:600;padding:8px 10px;cursor:pointer;">보기</button>
+      </div>
       <div class="err" id="loginErr"></div>
       <button class="btn" type="submit">로그인</button>
     </form>
@@ -211,10 +215,19 @@
     showPortal(true);
   }
 
+  
+  document.getElementById("togglePw").addEventListener("click", () => {
+    const inp = document.getElementById("userPw");
+    const btn = document.getElementById("togglePw");
+    const show = inp.type === "password";
+    inp.type = show ? "text" : "password";
+    btn.textContent = show ? "숨기기" : "보기";
+  });
+
   document.getElementById("loginForm").addEventListener("submit", async (e) => {
     e.preventDefault();
     const u = document.getElementById("userId").value.trim();
-    const p = document.getElementById("userPw").value;
+    const p = document.getElementById("userPw").value.trim();
     const err = document.getElementById("loginErr");
     err.textContent = "";
     const [uh, ph] = await Promise.all([sha256(u), sha256(p)]);

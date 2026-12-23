@@ -3,21 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>성탄 · 2027 새해 카드</title>
+<title>성탄 · 신정 · 구정 카드</title>
 <style>
   :root {
     --bg-xmas: radial-gradient(circle at 50% 20%, #174437 0%, #0B1F1B 55%, #06110F 100%);
     --bg-ny: radial-gradient(circle at 50% 22%, #24214A 0%, #0F1228 58%, #070812 100%);
+    --bg-lunar: radial-gradient(circle at 50% 20%, #5B1E24 0%, #2E1016 56%, #14070A 100%);
     --gold: #F5D07A;
-    --gold-deep: #C99738;
     --cream: #FFF8EA;
-    --ink: #171A1C;
     --panel: rgba(255, 255, 255, 0.08);
-    --panel-strong: rgba(255, 255, 255, 0.14);
-    --border: rgba(245, 208, 122, 0.30);
+    --border: rgba(245, 208, 122, 0.34);
     --text: #F9F6EE;
     --muted: rgba(249, 246, 238, 0.72);
-    --accent: #E2584D;
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body {
@@ -33,34 +30,40 @@
     transition: background 450ms ease;
     padding-bottom: calc(env(safe-area-inset-bottom) + 28px);
   }
-  body[data-mode="ny2027"] {
-    background: var(--bg-ny);
-  }
+  body[data-mode="ny"] { background: var(--bg-ny); }
+  body[data-mode="lunar"] { background: var(--bg-lunar); }
   #fx {
     position: fixed; inset: 0; width: 100%; height: 100%;
     pointer-events: none; z-index: 1;
   }
   .wrap {
     position: relative; z-index: 2;
-    max-width: 540px; margin: 0 auto;
-    padding: 18px 18px 24px;
-    display: flex; flex-direction: column; gap: 16px;
+    max-width: 560px; margin: 0 auto;
+    padding: 18px 16px 24px;
+    display: flex; flex-direction: column; gap: 14px;
   }
-  /* Surprise stage */
+
+  /* Surprise reveal stage */
   .stage {
     min-height: calc(100dvh - 48px);
     display: flex; flex-direction: column; align-items: center; justify-content: center;
     text-align: center; gap: 18px;
-    padding: 20px 10px;
+    padding: 20px 8px;
   }
-  .stage.compact { min-height: 410px; padding: 12px 6px; }
+  .year-badge {
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: 6px 16px; border-radius: 999px;
+    border: 1px solid var(--border);
+    background: rgba(245, 208, 122, 0.14);
+    color: var(--gold); font-size: 14px; font-weight: 800; letter-spacing: 0.12em;
+  }
   .eyebrow {
-    font-size: 13px; letter-spacing: 0.08em; color: var(--gold);
+    font-size: 14px; letter-spacing: 0.04em; color: var(--gold);
     font-weight: 600;
   }
   .star-btn {
-    width: 176px; height: 176px; border-radius: 999px; border: 0;
-    background: radial-gradient(circle, rgba(245,208,122,0.30) 0%, rgba(245,208,122,0.08) 55%, transparent 74%);
+    width: 180px; height: 180px; border-radius: 999px; border: 0;
+    background: radial-gradient(circle, rgba(245,208,122,0.32) 0%, rgba(245,208,122,0.08) 55%, transparent 74%);
     display: flex; align-items: center; justify-content: center;
     cursor: pointer; position: relative;
     animation: pulse 2.2s ease-in-out infinite;
@@ -71,17 +74,17 @@
     0%, 100% { transform: scale(1); filter: drop-shadow(0 0 18px rgba(245,208,122,.55)); }
     50% { transform: scale(1.07); filter: drop-shadow(0 0 34px rgba(245,208,122,.92)); }
   }
-  .star-svg { width: 112px; height: 112px; }
+  .star-svg { width: 118px; height: 118px; }
   .hint-title {
-    margin: 0; font-size: 24px; font-weight: 800; line-height: 1.32;
+    margin: 0; font-size: 25px; font-weight: 800; line-height: 1.32;
     font-family: "Hahmlet", "Noto Serif KR", Georgia, serif;
     letter-spacing: -0.02em;
   }
   .hint-sub { margin: 0; font-size: 15px; color: var(--muted); }
   .tap-pill {
     display: inline-flex; align-items: center; gap: 6px;
-    padding: 10px 20px; border-radius: 999px;
-    background: rgba(245,208,122,0.16);
+    padding: 10px 22px; border-radius: 999px;
+    background: rgba(245,208,122,0.18);
     border: 1px solid var(--border);
     color: var(--gold); font-size: 14px; font-weight: 700;
   }
@@ -94,9 +97,9 @@
     -webkit-backdrop-filter: blur(18px);
     border: 1px solid var(--border);
     border-radius: 26px;
-    padding: 32px 24px 26px;
+    padding: 30px 24px 26px;
     box-shadow: 0 24px 60px rgba(0,0,0,0.42);
-    display: flex; flex-direction: column; align-items: center; gap: 14px;
+    display: flex; flex-direction: column; align-items: center; gap: 13px;
     animation: cardIn 650ms cubic-bezier(.16,1,.3,1);
   }
   @keyframes cardIn {
@@ -106,19 +109,20 @@
   .reveal-emoji { font-size: 46px; line-height: 1; }
   .reveal-to { font-size: 15px; color: var(--gold); font-weight: 700; }
   .reveal-head {
-    margin: 0; font-size: 32px; font-weight: 800; line-height: 1.24;
+    margin: 0; font-size: 30px; font-weight: 800; line-height: 1.24;
     font-family: "Hahmlet", "Noto Serif KR", Georgia, serif;
     color: var(--cream);
     letter-spacing: -0.02em;
+    word-break: keep-all;
   }
   .reveal-msg {
     margin: 4px 0 6px; font-size: 16.5px; line-height: 1.72;
-    color: rgba(255,250,240,0.92);
+    color: rgba(255,250,240,0.93);
     white-space: pre-line; word-break: keep-all;
-    max-width: 360px;
+    max-width: 390px;
   }
   .divider {
-    width: 64px; height: 2px; border-radius: 2px;
+    width: 68px; height: 2px; border-radius: 2px;
     background: linear-gradient(90deg, transparent, var(--gold), transparent);
     margin: 4px 0;
   }
@@ -128,10 +132,10 @@
   }
   .card-actions {
     display: flex; gap: 10px; width: 100%; justify-content: center; flex-wrap: wrap;
-    margin-top: 10px;
+    margin-top: 6px;
   }
 
-  /* Composer */
+  /* Composer (Owner only) */
   .panel {
     background: var(--panel);
     backdrop-filter: blur(14px);
@@ -141,34 +145,49 @@
     padding: 18px;
     display: flex; flex-direction: column; gap: 13px;
   }
+  .top-switch {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    flex-wrap: wrap;
+  }
   .panel-title {
     margin: 0; font-size: 18px; font-weight: 800; letter-spacing: -0.02em;
-    display: flex; align-items: center; justify-content: space-between;
   }
-  .seg {
-    display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+  .top-badge {
+    font-size: 12px; color: var(--gold); font-weight: 700;
   }
-  .seg3 {
-    display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px;
+  .row-2 {
+    display: grid; grid-template-columns: 112px 1fr; gap: 10px; align-items: end;
+  }
+  .seg2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .seg3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .seg4 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  @media (min-width: 440px) {
+    .seg4 { grid-template-columns: repeat(4, 1fr); }
   }
   .chip {
-    min-height: 44px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.14);
+    min-height: 44px; padding: 0 8px; border-radius: 14px;
+    border: 1px solid rgba(255,255,255,0.14);
     background: rgba(255,255,255,0.06); color: var(--text);
-    font: inherit; font-size: 14px; font-weight: 700; cursor: pointer;
+    font: inherit; font-size: 13.5px; font-weight: 700; cursor: pointer;
     transition: transform 100ms ease, background 180ms ease, border-color 180ms ease;
+    white-space: nowrap;
   }
   .chip:active { transform: scale(0.97); }
   .chip.active {
     background: linear-gradient(135deg, #F5D07A 0%, #D9A441 100%);
     color: #16181A; border-color: transparent;
   }
-  label.fld { display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; color: var(--muted); }
-  input[type="text"], textarea {
-    width: 100%; border-radius: 14px; border: 1px solid rgba(255,255,255,0.16);
-    background: rgba(0,0,0,0.28); color: var(--cream);
-    font: inherit; font-size: 15px; padding: 12px 14px;
+  .sec-label {
+    font-size: 12.5px; color: var(--muted); font-weight: 600; margin-top: 2px;
   }
-  textarea { min-height: 112px; resize: vertical; line-height: 1.55; }
+  label.fld { display: flex; flex-direction: column; gap: 6px; font-size: 12.5px; font-weight: 600; color: var(--muted); }
+  input[type="text"], input[type="number"], textarea {
+    width: 100%; border-radius: 14px; border: 1px solid rgba(255,255,255,0.16);
+    background: rgba(0,0,0,0.30); color: var(--cream);
+    font: inherit; font-size: 15px; padding: 11px 13px;
+  }
+  input[type="number"] { text-align: center; font-weight: 800; letter-spacing: 0.04em; }
+  textarea { min-height: 116px; resize: vertical; line-height: 1.55; }
   input:focus, textarea:focus { outline: 2px solid var(--gold); outline-offset: -1px; }
   .btn {
     min-height: 48px; padding: 0 18px; border-radius: 14px; border: 0;
@@ -189,81 +208,42 @@
   .share-box {
     background: rgba(0,0,0,0.32); border: 1px dashed var(--border);
     border-radius: 14px; padding: 12px; font-size: 13px; line-height: 1.55;
-    color: rgba(255,250,240,0.9); word-break: break-all; white-space: pre-wrap;
+    color: rgba(255,250,240,0.92); word-break: break-all;
+    user-select: text; -webkit-user-select: text;
+    min-height: 100px;
   }
   .toast {
     text-align: center; font-size: 13px; font-weight: 700; color: var(--gold);
     min-height: 18px;
   }
+  .readonly-note {
+    font-size: 12px; color: rgba(249,246,238,0.52); margin-top: 4px;
+  }
   .hidden { display: none !important; }
-  .top-switch {
-    display: flex; align-items: center; justify-content: space-between; gap: 8px;
-  }
-  .top-badge {
-    font-size: 12px; color: var(--gold); font-weight: 700;
-  }
 </style>
 </head>
 <body data-mode="xmas">
 <canvas id="fx"></canvas>
 
 <div class="wrap">
-  <!-- 상단: 카드 제작 모드 vs 수신 모드 전환 -->
-  <div id="composerView" class="hidden" style="display:flex;flex-direction:column;gap:14px;">
-    <div class="panel">
-      <div class="top-switch">
-        <div class="panel-title">성탄 · 2027 새해 카드</div>
-        <span class="top-badge">실제 공유 링크 생성</span>
-      </div>
+  <!-- 제작 화면: 오너 전용 (수신자 링크에서는 DOM에서 아예 제거됨) -->
+  <div id="composerMount"></div>
 
-      <div class="seg" role="tablist">
-        <button class="chip active" type="button" data-mode-btn="xmas">🎄 성탄절</button>
-        <button class="chip" type="button" data-mode-btn="ny2027">🎆 2027 새해</button>
-      </div>
-
-      <div style="font-size:12px;color:var(--muted);font-weight:600;margin-top:2px;">받는 분 맞춤 문구 선택</div>
-      <div class="seg3">
-        <button class="chip active" type="button" data-preset-btn="friend">친구</button>
-        <button class="chip" type="button" data-preset-btn="work">직장동료</button>
-        <button class="chip" type="button" data-preset-btn="family">가족</button>
-      </div>
-
-      <label class="fld">받는 사람 이름 (비우면 ‘소중한 분께’)
-        <input type="text" id="inpTo" placeholder="예: 홍길동님, 김팀장님, 사랑하는 가족">
-      </label>
-
-      <label class="fld">보내는 사람 이름
-        <input type="text" id="inpFrom" value="Samuel Chang">
-      </label>
-
-      <label class="fld">카드 메시지
-        <textarea id="inpMsg"></textarea>
-      </label>
-
-      <button class="btn btn-gold" type="button" id="btnPreview">✨ 깜짝 카드 미리 열어보기</button>
-      <button class="btn btn-soft" type="button" id="btnCopyMsg" style="width:100%;">📋 공유 문구 전체 선택하기</button>
-      <div class="toast" id="toast"></div>
-      <textarea class="share-box" id="sharePreview" readonly style="min-height:92px;user-select:text;-webkit-user-select:text;"></textarea>
-    </div>
-  </div>
-
-  <!-- 깜짝 별/2027 탭 오픈 화면 & 펼쳐진 카드 -->
+  <!-- 깜짝 오픈 & 펼쳐진 카드 화면 -->
   <section id="stageView" class="stage">
-    <div id="closedState" style="display:flex;flex-direction:column;align-items:center;gap:16px;">
+    <div id="closedState" style="display:flex;flex-direction:column;align-items:center;gap:14px;">
+      <div class="year-badge" id="closedYear">2026</div>
       <div class="eyebrow" id="stageEyebrow">크리스마스 깜짝 선물이 도착했어요</div>
       <button class="star-btn" type="button" id="openTrigger" aria-label="깜짝 카드 열기">
-        <svg class="star-svg" id="starSvg" viewBox="0 0 120 120" fill="none">
-          <path d="M60 6 L72 42 L110 42 L79 65 L91 102 L60 80 L29 102 L41 65 L10 42 L48 42 Z"
-                fill="#F7D782" stroke="#FFF4D2" stroke-width="3" stroke-linejoin="round"/>
-          <circle cx="60" cy="56" r="10" fill="#FFF8EA" opacity="0.9"/>
-        </svg>
+        <svg class="star-svg" id="starSvg" viewBox="0 0 120 120" fill="none"></svg>
       </button>
       <h1 class="hint-title" id="closedTitle">별을 눌러 보세요</h1>
-      <p class="hint-sub" id="closedSub">소중한 마음이 담긴 카드가 기다리고 있어요</p>
+      <p class="hint-sub" id="closedSub">따뜻한 마음이 담긴 카드가 기다리고 있어요</p>
       <div class="tap-pill" id="closedPill">터치해서 열기 ✨</div>
     </div>
 
     <div id="openState" class="reveal-card hidden">
+      <div class="year-badge" id="revYear">2026</div>
       <div class="reveal-emoji" id="revEmoji">🎄</div>
       <div class="reveal-to" id="revTo"></div>
       <h1 class="reveal-head" id="revHead">메리 크리스마스!</h1>
@@ -274,10 +254,8 @@
 
     <div class="card-actions hidden" id="openActions">
       <button class="btn btn-soft" type="button" id="btnReplay">✨ 다시 터뜨리기</button>
-      <button class="btn btn-soft" type="button" id="btnEditOrMake">💌 나도 카드 만들기</button>
+      <!-- 아래 수정/돌아가기 버튼은 오너 미리보기일 때만 동적으로 추가됨 -->
     </div>
-
-    <button class="btn btn-soft hidden" type="button" id="btnBackToComposer" style="margin-top:8px;">← 문구 수정으로 돌아가기</button>
   </section>
 </div>
 
@@ -285,92 +263,251 @@
 (function () {
   const BASE_PUBLIC_URL = "https://3chang777.github.io/samuel/card.html";
 
-  const PRESETS = {
-    xmas: {
-      eyebrow: "크리스마스 깜짝 선물이 도착했어요",
-      closedTitle: "별을 눌러 보세요",
-      closedSub: "따뜻한 성탄 마음이 기다리고 있어요",
-      emoji: "🎄",
-      head: "메리 크리스마스!",
-      fromLead: "따뜻한 마음을 담아,",
-      inviteLine: "크리스마스 깜짝 선물을 남겼어요 🎄\n별을 눌러 보세요 👇",
-      msg: {
-        friend: "올 한 해도 함께 웃고 힘이 되어 줘서 정말 고마워요.\n반짝이는 크리스마스 밤, 따뜻하고 행복한 시간 보내고\n다가오는 2027년에는 더 좋은 일들만 가득하길 응원할게요!",
-        work: "올 한 해 함께 애써 주셔서 진심으로 감사드립니다.\n잠시 숨을 고르며 가족, 소중한 분들과 따뜻한 성탄 보내시고\n새해에도 건강과 기쁨이 늘 함께하시길 기원합니다.",
-        family: "언제나 든든한 버팀목이 되어 주는 사랑하는 가족,\n올 한 해도 정말 수고 많으셨고 고맙습니다.\n빛과 평화, 웃음이 가득한 행복한 성탄 보내세요!"
+  const DEFAULT_YEAR = { xmas: "2026", ny: "2027", lunar: "2027" };
+
+  const UI = {
+    ko: {
+      appTitle: "성탄 · 신정 · 구정 카드",
+      badge: "수신자 읽기 전용",
+      lblYear: "연도",
+      lblLang: "언어",
+      lblOcc: "행사 선택",
+      lblPreset: "받는 분 맞춤 문구",
+      lblTo: "받는 사람 이름 (비우면 기본 호칭)",
+      phTo: "예: 홍길동님, 김팀장님, 사랑하는 가족",
+      lblFrom: "보내는 사람 이름",
+      lblMsg: "카드 메시지",
+      btnPreview: "✨ 깜짝 카드 미리 열어보기",
+      btnCopy: "📋 카톡·문자용 초대문 + 링크 선택",
+      btnBack: "← 문구 수정으로 돌아가기",
+      btnReplay: "✨ 다시 터뜨리기",
+      tapPill: "터치해서 열기 ✨",
+      copiedOk: "✅ 복사 완료! 카톡이나 문자에 그대로 붙여넣으세요.",
+      copiedHold: "아래 칸을 길게 눌러 ‘복사’를 선택해 주세요!",
+      defaultTo: "소중한 분께",
+      toSuffix: (n) => n.endsWith("님") ? `${n}께` : `${n}님께`,
+      occ: { xmas: "🎄 성탄절", ny: "🎆 신정", lunar: "🧧 구정" },
+      presets: { friend: "친구", work: "직장동료", family: "가족", misc: "MISC" },
+      presetHint: "MISC: 친척·지인·모임"
+    },
+    en: {
+      appTitle: "Christmas · New Year Card",
+      badge: "Read-Only Link",
+      lblYear: "Year",
+      lblLang: "Language",
+      lblOcc: "Occasion",
+      lblPreset: "Recipient Message Preset",
+      lblTo: "Recipient Name (optional)",
+      phTo: "e.g., Alex, Team, Dear Family",
+      lblFrom: "From",
+      lblMsg: "Greeting Message",
+      btnPreview: "✨ Preview Surprise Card",
+      btnCopy: "📋 Select Invite Text + Link",
+      btnBack: "← Back to Editor",
+      btnReplay: "✨ Replay Sparkles",
+      tapPill: "Tap to Open ✨",
+      copiedOk: "✅ Copied! Paste it into your text or chat.",
+      copiedHold: "Press and hold the box below to copy.",
+      defaultTo: "Dear Friend",
+      toSuffix: (n) => `Dear ${n},`,
+      occ: { xmas: "🎄 Christmas", ny: "🎆 New Year", lunar: "🧧 Lunar NY" },
+      presets: { friend: "Friend", work: "Colleague", family: "Family", misc: "MISC" },
+      presetHint: "MISC: Relatives & Others"
+    }
+  };
+
+  const CONTENT = {
+    ko: {
+      xmas: {
+        eyebrow: (y) => `${y} 크리스마스 깜짝 선물이 도착했어요`,
+        closedTitle: "별을 눌러 보세요",
+        closedSub: "따뜻한 성탄 마음이 기다리고 있어요",
+        emoji: "🎄",
+        head: (y) => `메리 크리스마스!`,
+        fromLead: "따뜻한 마음을 담아,",
+        inviteLine: (y) => `${y} 크리스마스 깜짝 선물을 남겼어요 🎄\n별을 눌러 보세요 👇`,
+        msg: {
+          friend: "올 한 해도 함께 웃고 힘이 되어 줘서 정말 고마워요.\n반짝이는 크리스마스 밤, 따뜻하고 행복한 시간 보내고\n다가오는 새해에는 더 좋은 일들만 가득하길 응원할게요!",
+          work: "올 한 해 함께 애써 주셔서 진심으로 감사드립니다.\n잠시 숨을 고르며 가족, 소중한 분들과 따뜻한 성탄 보내시고\n새해에도 건강과 기쁨이 늘 함께하시길 기원합니다.",
+          family: "언제나 든든한 버팀목이 되어 주는 사랑하는 가족,\n올 한 해도 정말 수고 많으셨고 고맙습니다.\n빛과 평화, 웃음이 가득한 행복한 성탄 보내세요!",
+          misc: "소중한 인연으로 올 한 해 따뜻했습니다.\n기쁨과 평안이 가득한 성탄절 보내시고,\n다가오는 새해에도 건강과 행복이 늘 함께하시길 바랍니다."
+        }
+      },
+      ny: {
+        eyebrow: (y) => `${y}년 신정 새해 깜짝 카드가 도착했어요`,
+        closedTitle: "황금 불꽃을 눌러 보세요",
+        closedSub: "새해 첫 복과 응원을 담아 보냅니다",
+        emoji: "🎆",
+        head: (y) => `${y} 새해 복 많이 받으세요!`,
+        fromLead: "새해의 행운을 빌며,",
+        inviteLine: (y) => `${y}년 새해 깜짝 카드를 남겼어요 🎆\n불꽃을 눌러 보세요 👇`,
+        msg: {
+          friend: "지난 한 해 정말 고생 많았어요!\n새해에는 건강도, 웃음도, 원하는 일도\n모두 시원하게 이루어지는 빛나는 한 해 되길 진심으로 응원합니다!",
+          work: "지난 한 해 보내주신 신뢰와 협력에 깊이 감사드립니다.\n새해에는 건강과 행운이 가득하시고\n계획하시는 모든 일에 풍성한 결실이 함께하시길 기원합니다.",
+          family: "사랑하는 우리 가족, 새해 복 많이 받으세요!\n무엇보다 건강이 최고입니다. 매일 웃을 일이 넘치고\n온 집안에 평안과 축복이 가득한 한 해 되기를 기도합니다.",
+          misc: "올 한 해 베풀어 주신 따뜻한 관심과 성원에 감사드립니다.\n새해에도 늘 건강하시고 웃음과 복이 가득한\n행복한 한 해 보내시기를 진심으로 기원합니다."
+        }
+      },
+      lunar: {
+        eyebrow: (y) => `${y}년 구정 설날 깜짝 카드가 도착했어요`,
+        closedTitle: "황금 복주머니를 눌러 보세요",
+        closedSub: "넉넉한 덕담과 복을 담아 보냅니다",
+        emoji: "🧧",
+        head: (y) => `새해 복 많이 받으세요!`,
+        fromLead: "정성과 감사를 담아,",
+        inviteLine: (y) => `${y}년 구정 설날 깜짝 인사를 남겼어요 🧧\n복주머니를 눌러 보세요 👇`,
+        msg: {
+          friend: "즐거운 설 명절 보내고 계신가요?\n맛있는 떡국 많이 드시고 푹 쉬면서\n올 한 해 건강하고 복 넘치는 날들 보내시길 진심으로 바랍니다!",
+          work: "민족 대명절 설을 맞아 따뜻한 인사 올립니다.\n연휴 동안 편안하고 행복한 시간 보내시고,\n올 한 해도 건승과 풍성한 결실이 가득하시길 기원합니다.",
+          family: "사랑하는 가족 모두 설날 복 많이 받으세요!\n멀리 있어도 마음만은 늘 함께합니다.\n올해는 더 건강하고 웃음소리 가득한 한 해 되시길 바랍니다.",
+          misc: "친척·지인분들 모두 편안하고 따뜻한 설 명절 보내세요.\n올 한 해 가정에 건강과 평안, 좋은 일만\n가득하시기를 두 손 모아 기원합니다."
+        }
       }
     },
-    ny2027: {
-      eyebrow: "2027년 새해 깜짝 카드가 도착했어요",
-      closedTitle: "황금 불꽃을 눌러 보세요",
-      closedSub: "새해 첫 복과 응원을 담아 보냅니다",
-      emoji: "🎆",
-      head: "새해 복 많이 받으세요!",
-      fromLead: "2027년의 행운을 빌며,",
-      inviteLine: "2027년 새해 깜짝 카드를 남겼어요 🎆\n불꽃을 눌러 보세요 👇",
-      msg: {
-        friend: "2026년 한 해 정말 고생 많았어요!\n2027년 새해에는 건강도, 웃음도, 원하는 일도\n모두 시원하게 이루어지는 빛나는 한 해 되길 진심으로 응원합니다!",
-        work: "지난 한 해 보내주신 신뢰와 협력에 깊이 감사드립니다.\n2027년 새해에는 건강과 행운이 가득하시고\n계획하시는 모든 일에 풍성한 결실이 함께하시길 기원합니다.",
-        family: "사랑하는 우리 가족, 2027년 새해 복 많이 받으세요!\n무엇보다 건강이 최고입니다. 매일 웃을 일이 넘치고\n온 집안에 평안과 축복이 가득한 한 해 되기를 기도합니다."
+    en: {
+      xmas: {
+        eyebrow: (y) => `A ${y} Christmas surprise just arrived`,
+        closedTitle: "Tap the Star",
+        closedSub: "A warm holiday message is waiting inside",
+        emoji: "🎄",
+        head: (y) => `Merry Christmas!`,
+        fromLead: "With warmth and gratitude,",
+        inviteLine: (y) => `I left you a ${y} Christmas surprise 🎄\nTap the star below 👇`,
+        msg: {
+          friend: "So grateful for your laughter and friendship all year long.\nWishing you a cozy, joyful Christmas filled with light,\nand an even brighter year ahead!",
+          work: "Thank you sincerely for your partnership and dedication this year.\nWishing you and your loved ones a peaceful, restful Christmas\nand continued success in the coming year.",
+          family: "To my dearest family, thank you for always being my strength.\nMay our Christmas be filled with peace, love, and laughter,\nand may blessings follow us throughout the year.",
+          misc: "It has been a true blessing staying connected this year.\nWishing you and your family a joyful Christmas season\nand abundant health and happiness ahead."
+        }
+      },
+      ny: {
+        eyebrow: (y) => `A ${y} New Year surprise just arrived`,
+        closedTitle: "Tap the Golden Burst",
+        closedSub: "Sending wishes for a bright year ahead",
+        emoji: "🎆",
+        head: (y) => `Happy New Year ${y}!`,
+        fromLead: "Wishing you all the best,",
+        inviteLine: (y) => `I left you a ${y} New Year surprise 🎆\nTap the fireworks below 👇`,
+        msg: {
+          friend: "Cheers to everything you accomplished this past year!\nMay the new year bring great health, big smiles,\nand exciting new adventures your way.",
+          work: "Thank you for your trust and collaboration throughout the year.\nWishing you a prosperous New Year filled with good health,\nfresh opportunities, and lasting success.",
+          family: "Happy New Year to the family I love most!\nAbove all, wishing every one of us strong health,\ndaily joy, and peaceful days together this year.",
+          misc: "Thank you for your kindness and warm connection this past year.\nMay the new year bring you and your loved ones\npeace, good health, and wonderful memories."
+        }
+      },
+      lunar: {
+        eyebrow: (y) => `A ${y} Lunar New Year blessing arrived`,
+        closedTitle: "Tap the Lucky Pouch",
+        closedSub: "Sending prosperity and warm wishes",
+        emoji: "🧧",
+        head: (y) => `Happy Lunar New Year ${y}!`,
+        fromLead: "With heartfelt blessings,",
+        inviteLine: (y) => `I sent you a ${y} Lunar New Year blessing 🧧\nTap the pouch below 👇`,
+        msg: {
+          friend: "Wishing you a joyful Lunar New Year filled with good food,\nrestful moments, and good fortune all year long!",
+          work: "Warmest wishes for a prosperous Lunar New Year.\nMay the holidays bring you rest and joy, and may the year ahead\nbe filled with health, harmony, and success.",
+          family: "Sending love to our whole family this Lunar New Year!\nEven across the distance, you are always in my heart.\nWishing everyone abundance, peace, and great health.",
+          misc: "Wishing you and your loved ones a warm and blessed Lunar New Year.\nMay good fortune, peace, and happiness fill your home\nthroughout the entire year."
+        }
       }
     }
   };
 
   const qs = new URLSearchParams(location.search);
-  const isSharedView = qs.has("mode") || qs.has("msg") || qs.has("to");
+  const hasShareParams = qs.has("mode") || qs.has("msg") || qs.has("to") || qs.has("ro") || qs.has("preset") || qs.has("lang") || qs.has("y");
+
+  // Is this user allowed to see the composer?
+  // 1) Shared links (with query params or ro=1) are ALWAYS strictly READ-ONLY for everyone.
+  // 2) On the public GitHub Pages host, composer is ONLY unlocked if logged into dreamofmylife (doml:auth === "1").
+  // 3) Inside Pickle mini-app (non-github.io host), owner always gets composer.
+  const isPublicHost = /github\.io$/i.test(location.hostname);
+  const isDomlAuthed = (() => {
+    try { return localStorage.getItem("doml:auth") === "1" || sessionStorage.getItem("doml:auth") === "1"; }
+    catch (_) { return false; }
+  })();
+  const canEdit = !hasShareParams && (!isPublicHost || isDomlAuthed);
+
+  const rawMode = qs.get("mode");
+  const modeInit = (rawMode === "ny" || rawMode === "ny2027") ? "ny" : (rawMode === "lunar" ? "lunar" : "xmas");
+  const langInit = qs.get("lang") === "en" ? "en" : (canEdit ? (localStorage.getItem("hc2:lang") || "ko") : "ko");
+  const presetInit = ["friend", "work", "family", "misc"].includes(qs.get("preset")) ? qs.get("preset") : "friend";
 
   const state = {
-    mode: qs.get("mode") === "ny2027" ? "ny2027" : "xmas",
-    preset: "friend",
+    mode: modeInit,
+    lang: langInit,
+    year: qs.get("y") || (canEdit ? (localStorage.getItem(`hc2:year:${modeInit}`) || DEFAULT_YEAR[modeInit]) : DEFAULT_YEAR[modeInit]),
+    preset: presetInit,
     to: qs.get("to") || "",
-    from: qs.get("from") || localStorage.getItem("hc:from") || "Samuel Chang",
+    from: qs.get("from") || (canEdit ? (localStorage.getItem("hc2:from") || "Samuel Chang") : "Samuel Chang"),
     msg: qs.get("msg") || ""
   };
 
+  function getSavedMsg() {
+    if (!canEdit) return CONTENT[state.lang][state.mode].msg[state.preset];
+    return localStorage.getItem(`hc2:msg:${state.lang}:${state.mode}:${state.preset}`)
+      || CONTENT[state.lang][state.mode].msg[state.preset];
+  }
+  if (!state.msg) state.msg = getSavedMsg();
+
   const $ = (id) => document.getElementById(id);
 
-  function loadSavedMsg(mode, preset) {
-    return localStorage.getItem(`hc:msg:${mode}:${preset}`) || PRESETS[mode].msg[preset];
-  }
-
-  if (!state.msg) state.msg = loadSavedMsg(state.mode, state.preset);
-
-  function syncBodyMode() {
-    document.body.setAttribute("data-mode", state.mode);
-    const p = PRESETS[state.mode];
-    $("stageEyebrow").textContent = p.eyebrow;
-    $("closedTitle").textContent = p.closedTitle;
-    $("closedSub").textContent = p.closedSub;
-    $("revEmoji").textContent = p.emoji;
-    $("revHead").textContent = p.head;
-    const starSvg = $("starSvg");
-    if (state.mode === "ny2027") {
-      starSvg.innerHTML = `
-        <circle cx="60" cy="60" r="34" fill="rgba(245,208,122,0.18)" stroke="#F7D782" stroke-width="2.5"/>
-        <text x="60" y="69" text-anchor="middle" fill="#FFF8EA" font-size="24" font-weight="800">2027</text>
-        <path d="M60 6V20M60 100V114M6 60H20M100 60H114M22 22L32 32M88 88L98 98M98 22L88 32M32 88L22 98"
+  function renderIconSvg() {
+    const svg = $("starSvg");
+    const y = (state.year || "").slice(0, 6);
+    if (state.mode === "ny") {
+      svg.innerHTML = `
+        <circle cx="60" cy="60" r="35" fill="rgba(245,208,122,0.18)" stroke="#F7D782" stroke-width="2.5"/>
+        <text x="60" y="68" text-anchor="middle" fill="#FFF8EA" font-size="22" font-weight="800">${escapeHtml(y)}</text>
+        <path d="M60 6V19M60 101V114M6 60H19M101 60H114M22 22L32 32M88 88L98 98M98 22L88 32M32 88L22 98"
               stroke="#F7D782" stroke-width="3.5" stroke-linecap="round"/>`;
+    } else if (state.mode === "lunar") {
+      svg.innerHTML = `
+        <path d="M36 32 Q60 12 84 32 L78 46 H42 Z" fill="#E8B94A" stroke="#FFF4D2" stroke-width="2"/>
+        <path d="M30 46 Q20 76 36 102 Q60 112 84 102 Q100 76 90 46 Z" fill="#C9332E" stroke="#F7D782" stroke-width="3"/>
+        <circle cx="60" cy="74" r="18" fill="rgba(247,215,130,0.22)" stroke="#F7D782" stroke-width="2"/>
+        <text x="60" y="81" text-anchor="middle" fill="#FFF8EA" font-size="20" font-weight="800">福</text>`;
     } else {
-      starSvg.innerHTML = `
+      svg.innerHTML = `
         <path d="M60 6 L72 42 L110 42 L79 65 L91 102 L60 80 L29 102 L41 65 L10 42 L48 42 Z"
               fill="#F7D782" stroke="#FFF4D2" stroke-width="3" stroke-linejoin="round"/>
         <circle cx="60" cy="56" r="10" fill="#FFF8EA" opacity="0.9"/>`;
     }
   }
 
-  function renderRevealText() {
-    const p = PRESETS[state.mode];
-    $("revTo").textContent = state.to.trim() ? `${state.to.trim()}님께` : "소중한 분께";
-    $("revMsg").textContent = state.msg.trim() || PRESETS[state.mode].msg.friend;
-    $("revFrom").textContent = `${p.fromLead} ${state.from.trim() || "Samuel Chang"}`;
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  }
+
+  function syncStageVisuals() {
+    document.body.setAttribute("data-mode", state.mode);
+    const u = UI[state.lang];
+    const c = CONTENT[state.lang][state.mode];
+    const y = state.year.trim() || DEFAULT_YEAR[state.mode];
+    $("closedYear").textContent = y;
+    $("revYear").textContent = y;
+    $("stageEyebrow").textContent = c.eyebrow(y);
+    $("closedTitle").textContent = c.closedTitle;
+    $("closedSub").textContent = c.closedSub;
+    $("closedPill").textContent = u.tapPill;
+    $("revEmoji").textContent = c.emoji;
+    $("revHead").textContent = c.head(y);
+    const toName = state.to.trim();
+    $("revTo").textContent = toName ? u.toSuffix(toName) : u.defaultTo;
+    $("revMsg").textContent = state.msg.trim() || c.msg[state.preset];
+    $("revFrom").textContent = `${c.fromLead} ${state.from.trim() || "Samuel Chang"}`;
+    $("btnReplay").textContent = u.btnReplay;
+    renderIconSvg();
   }
 
   function buildShareUrl() {
     const u = new URL(BASE_PUBLIC_URL);
+    u.searchParams.set("ro", "1");
     u.searchParams.set("mode", state.mode);
+    u.searchParams.set("lang", state.lang);
+    u.searchParams.set("y", state.year.trim() || DEFAULT_YEAR[state.mode]);
     if (state.to.trim()) u.searchParams.set("to", state.to.trim());
     if (state.from.trim()) u.searchParams.set("from", state.from.trim());
-    const def = PRESETS[state.mode].msg[state.preset];
+    const def = CONTENT[state.lang][state.mode].msg[state.preset];
     if (state.msg.trim() && state.msg.trim() !== def) {
       u.searchParams.set("msg", state.msg.trim());
     } else {
@@ -380,108 +517,207 @@
   }
 
   function buildShareText() {
-    const p = PRESETS[state.mode];
-    return `${p.inviteLine}\n${buildShareUrl()}`;
+    const c = CONTENT[state.lang][state.mode];
+    const y = state.year.trim() || DEFAULT_YEAR[state.mode];
+    return `${c.inviteLine(y)}\n${buildShareUrl()}`;
+  }
+
+  // Only mount composer controls for owner (recipients never even receive editor DOM nodes!)
+  let backBtn = null;
+  function mountComposer() {
+    const mount = $("composerMount");
+    mount.innerHTML = `
+      <div class="panel" id="composerPanel">
+        <div class="top-switch">
+          <div class="panel-title" id="cTitle"></div>
+          <span class="top-badge" id="cBadge"></span>
+        </div>
+
+        <div class="row-2">
+          <label class="fld"><span id="cLblYear"></span>
+            <input type="number" id="inpYear" min="2020" max="2100" inputmode="numeric">
+          </label>
+          <div style="display:flex;flex-direction:column;gap:6px;">
+            <span class="sec-label" id="cLblLang" style="margin:0;"></span>
+            <div class="seg2">
+              <button class="chip" type="button" data-lang-btn="ko">한국어</button>
+              <button class="chip" type="button" data-lang-btn="en">English</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="sec-label" id="cLblOcc"></div>
+        <div class="seg3">
+          <button class="chip" type="button" data-mode-btn="xmas"></button>
+          <button class="chip" type="button" data-mode-btn="ny"></button>
+          <button class="chip" type="button" data-mode-btn="lunar"></button>
+        </div>
+
+        <div class="sec-label" id="cLblPreset"></div>
+        <div class="seg4">
+          <button class="chip" type="button" data-preset-btn="friend"></button>
+          <button class="chip" type="button" data-preset-btn="work"></button>
+          <button class="chip" type="button" data-preset-btn="family"></button>
+          <button class="chip" type="button" data-preset-btn="misc"></button>
+        </div>
+
+        <label class="fld"><span id="cLblTo"></span>
+          <input type="text" id="inpTo">
+        </label>
+
+        <label class="fld"><span id="cLblFrom"></span>
+          <input type="text" id="inpFrom">
+        </label>
+
+        <label class="fld"><span id="cLblMsg"></span>
+          <textarea id="inpMsg"></textarea>
+        </label>
+
+        <button class="btn btn-gold" type="button" id="btnPreview"></button>
+        <button class="btn btn-soft" type="button" id="btnCopyMsg" style="width:100%;"></button>
+        <div class="toast" id="toast"></div>
+        <textarea class="share-box" id="sharePreview" readonly></textarea>
+      </div>
+    `;
+
+    // Add owner-only Back button to openActions
+    backBtn = document.createElement("button");
+    backBtn.type = "button";
+    backBtn.className = "btn btn-soft hidden";
+    backBtn.addEventListener("click", () => showComposer(true));
+    $("openActions").appendChild(backBtn);
+
+    // Wire inputs
+    $("inpYear").addEventListener("input", (e) => {
+      state.year = e.target.value.replace(/[^0-9]/g, "").slice(0, 4);
+      if (state.year.length === 4) localStorage.setItem(`hc2:year:${state.mode}`, state.year);
+      syncStageVisuals();
+      updateSharePreview();
+    });
+    $("inpTo").addEventListener("input", (e) => { state.to = e.target.value; updateSharePreview(); });
+    $("inpFrom").addEventListener("input", (e) => {
+      state.from = e.target.value;
+      localStorage.setItem("hc2:from", state.from);
+      updateSharePreview();
+    });
+    $("inpMsg").addEventListener("input", (e) => {
+      state.msg = e.target.value;
+      localStorage.setItem(`hc2:msg:${state.lang}:${state.mode}:${state.preset}`, state.msg);
+      updateSharePreview();
+    });
+
+    document.querySelectorAll("[data-lang-btn]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.lang = btn.dataset.langBtn;
+        localStorage.setItem("hc2:lang", state.lang);
+        state.msg = getSavedMsg();
+        refreshComposerUI();
+      });
+    });
+
+    document.querySelectorAll("[data-mode-btn]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.mode = btn.dataset.modeBtn;
+        state.year = localStorage.getItem(`hc2:year:${state.mode}`) || DEFAULT_YEAR[state.mode];
+        state.msg = getSavedMsg();
+        refreshComposerUI();
+      });
+    });
+
+    document.querySelectorAll("[data-preset-btn]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.preset = btn.dataset.presetBtn;
+        state.msg = getSavedMsg();
+        refreshComposerUI();
+      });
+    });
+
+    $("btnPreview").addEventListener("click", () => showStage(true));
+
+    $("btnCopyMsg").addEventListener("click", () => {
+      const box = $("sharePreview");
+      box.value = buildShareText();
+      box.focus();
+      box.select();
+      box.setSelectionRange(0, box.value.length);
+      let ok = false;
+      try { ok = document.execCommand("copy"); } catch (_) {}
+      $("toast").textContent = ok ? UI[state.lang].copiedOk : UI[state.lang].copiedHold;
+      setTimeout(() => { if ($("toast")) $("toast").textContent = ""; }, 4000);
+    });
+  }
+
+  function refreshComposerUI() {
+    if (!canEdit || !$("composerPanel")) return;
+    const u = UI[state.lang];
+    $("cTitle").textContent = u.appTitle;
+    $("cBadge").textContent = u.badge;
+    $("cLblYear").textContent = u.lblYear;
+    $("cLblLang").textContent = u.lblLang;
+    $("cLblOcc").textContent = u.lblOcc;
+    $("cLblPreset").textContent = `${u.lblPreset} (${u.presetHint})`;
+    $("cLblTo").textContent = u.lblTo;
+    $("inpTo").placeholder = u.phTo;
+    $("cLblFrom").textContent = u.lblFrom;
+    $("cLblMsg").textContent = u.lblMsg;
+    $("btnPreview").textContent = u.btnPreview;
+    $("btnCopyMsg").textContent = u.btnCopy;
+    if (backBtn) backBtn.textContent = u.btnBack;
+
+    document.querySelectorAll("[data-lang-btn]").forEach(b => b.classList.toggle("active", b.dataset.langBtn === state.lang));
+    document.querySelectorAll("[data-mode-btn]").forEach(b => {
+      b.classList.toggle("active", b.dataset.modeBtn === state.mode);
+      b.textContent = u.occ[b.dataset.modeBtn];
+    });
+    document.querySelectorAll("[data-preset-btn]").forEach(b => {
+      b.classList.toggle("active", b.dataset.presetBtn === state.preset);
+      b.textContent = u.presets[b.dataset.presetBtn];
+    });
+
+    $("inpYear").value = state.year;
+    $("inpTo").value = state.to;
+    $("inpFrom").value = state.from;
+    $("inpMsg").value = state.msg;
+    syncStageVisuals();
+    updateSharePreview();
   }
 
   function updateSharePreview() {
+    if (!canEdit || !$("sharePreview")) return;
     $("sharePreview").value = buildShareText();
   }
 
   function showComposer(show) {
-    $("composerView").classList.toggle("hidden", !show);
+    if (!canEdit) return;
+    $("composerMount").classList.toggle("hidden", !show);
     $("stageView").classList.toggle("hidden", show);
-    if (show) {
-      $("inpTo").value = state.to;
-      $("inpFrom").value = state.from;
-      $("inpMsg").value = state.msg;
-      updateSharePreview();
-    }
+    if (show) refreshComposerUI();
   }
 
   function showStage(fromComposer) {
-    syncBodyMode();
-    renderRevealText();
+    syncStageVisuals();
     $("closedState").classList.remove("hidden");
     $("openState").classList.add("hidden");
     $("openActions").classList.add("hidden");
-    $("btnBackToComposer").classList.toggle("hidden", !fromComposer);
-    showComposer(false);
+    if (backBtn) backBtn.classList.toggle("hidden", !fromComposer);
+    if (canEdit) {
+      $("composerMount").classList.add("hidden");
+      $("stageView").classList.remove("hidden");
+    }
   }
 
   function openCard() {
-    renderRevealText();
+    syncStageVisuals();
     $("closedState").classList.add("hidden");
     $("openState").classList.remove("hidden");
     $("openActions").classList.remove("hidden");
     burstConfetti();
   }
 
-  // Preset param support for shorter shared links
-  const qPreset = qs.get("preset");
-  if (isSharedView && !qs.has("msg") && qPreset && PRESETS[state.mode].msg[qPreset]) {
-    state.preset = qPreset;
-    state.msg = PRESETS[state.mode].msg[qPreset];
-  }
-
-  // Mode / preset buttons
-  document.querySelectorAll("[data-mode-btn]").forEach(btn => {
-    btn.addEventListener("click", () => {
-      state.mode = btn.dataset.modeBtn;
-      document.querySelectorAll("[data-mode-btn]").forEach(b => b.classList.toggle("active", b === btn));
-      state.msg = loadSavedMsg(state.mode, state.preset);
-      $("inpMsg").value = state.msg;
-      syncBodyMode();
-      updateSharePreview();
-    });
-  });
-
-  document.querySelectorAll("[data-preset-btn]").forEach(btn => {
-    btn.addEventListener("click", () => {
-      state.preset = btn.dataset.presetBtn;
-      document.querySelectorAll("[data-preset-btn]").forEach(b => b.classList.toggle("active", b === btn));
-      state.msg = loadSavedMsg(state.mode, state.preset);
-      $("inpMsg").value = state.msg;
-      updateSharePreview();
-    });
-  });
-
-  $("inpTo").addEventListener("input", (e) => { state.to = e.target.value; updateSharePreview(); });
-  $("inpFrom").addEventListener("input", (e) => {
-    state.from = e.target.value;
-    localStorage.setItem("hc:from", state.from);
-    updateSharePreview();
-  });
-  $("inpMsg").addEventListener("input", (e) => {
-    state.msg = e.target.value;
-    localStorage.setItem(`hc:msg:${state.mode}:${state.preset}`, state.msg);
-    updateSharePreview();
-  });
-
   $("openTrigger").addEventListener("click", openCard);
   $("btnReplay").addEventListener("click", burstConfetti);
-  $("btnPreview").addEventListener("click", () => showStage(true));
-  $("btnBackToComposer").addEventListener("click", () => showComposer(true));
-  $("btnEditOrMake").addEventListener("click", () => {
-    state.to = "";
-    showComposer(true);
-  });
 
-  $("btnCopyMsg").addEventListener("click", () => {
-    const box = $("sharePreview");
-    box.value = buildShareText();
-    box.focus();
-    box.select();
-    box.setSelectionRange(0, box.value.length);
-    let ok = false;
-    try { ok = document.execCommand("copy"); } catch (_) {}
-    $("toast").textContent = ok
-      ? "✅ 복사 완료! 카톡이나 문자에 그대로 붙여넣으세요."
-      : "아래 칸을 길게 눌러 ‘복사’를 선택해 주세요!";
-    setTimeout(() => { $("toast").textContent = ""; }, 4000);
-  });
-
-  // Canvas snow + golden confetti bursts
+  // Canvas ambient particles + confetti bursts
   const canvas = $("fx");
   const ctx = canvas.getContext("2d");
   let W = 0, H = 0;
@@ -496,7 +732,7 @@
     x: Math.random() * window.innerWidth,
     y: Math.random() * window.innerHeight,
     r: Math.random() * 2.4 + 0.9,
-    v: Math.random() * 0.7 + 0.35,
+    v: Math.random() * 0.68 + 0.32,
     d: Math.random() * 0.6 - 0.3,
     a: Math.random() * 0.5 + 0.25
   }));
@@ -504,12 +740,14 @@
 
   function burstConfetti() {
     const cx = W / 2, cy = H * 0.42;
-    const palette = state.mode === "ny2027"
+    const palette = state.mode === "ny"
       ? ["#F7D782", "#FFF8EA", "#8CC8FF", "#F5A623", "#D8C2FF"]
+      : state.mode === "lunar"
+      ? ["#F7D782", "#E24943", "#FFE5B4", "#FF9A5C", "#FFF8EA"]
       : ["#F7D782", "#E2584D", "#FFF8EA", "#4CCB8A", "#F6B95E"];
-    for (let i = 0; i < 100; i++) {
+    for (let i = 0; i < 110; i++) {
       const ang = Math.random() * Math.PI * 2;
-      const spd = Math.random() * 8 + 2.5;
+      const spd = Math.random() * 8.2 + 2.4;
       sparks.push({
         x: cx, y: cy,
         vx: Math.cos(ang) * spd,
@@ -524,19 +762,19 @@
 
   function tick() {
     ctx.clearRect(0, 0, W, H);
-    // ambient snow / gold dust
     for (const f of flakes) {
       f.y += f.v;
       f.x += f.d + Math.sin(f.y * 0.01) * 0.25;
       if (f.y > H + 6) { f.y = -6; f.x = Math.random() * W; }
       ctx.beginPath();
       ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-      ctx.fillStyle = state.mode === "ny2027"
+      ctx.fillStyle = state.mode === "ny"
         ? `rgba(247,215,130,${f.a})`
+        : state.mode === "lunar"
+        ? `rgba(255,212,150,${f.a})`
         : `rgba(255,252,244,${f.a})`;
       ctx.fill();
     }
-    // sparks
     sparks = sparks.filter(s => s.life > 0);
     for (const s of sparks) {
       s.x += s.vx;
@@ -553,12 +791,12 @@
   }
   tick();
 
-  // Entry mode
-  syncBodyMode();
-  if (isSharedView) {
-    showStage(false);
-  } else {
+  // Initialize strictly based on permission
+  if (canEdit) {
+    mountComposer();
     showComposer(true);
+  } else {
+    showStage(false);
   }
 })();
 </script>

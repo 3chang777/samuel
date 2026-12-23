@@ -241,9 +241,9 @@
       </label>
 
       <button class="btn btn-gold" type="button" id="btnPreview">✨ 깜짝 카드 미리 열어보기</button>
-      <button class="btn btn-soft" type="button" id="btnCopyMsg" style="width:100%;">📋 카톡 · 문자용 초대문 + 링크 복사</button>
+      <button class="btn btn-soft" type="button" id="btnCopyMsg" style="width:100%;">📋 공유 문구 전체 선택하기</button>
       <div class="toast" id="toast"></div>
-      <div class="share-box" id="sharePreview"></div>
+      <textarea class="share-box" id="sharePreview" readonly style="min-height:92px;user-select:text;-webkit-user-select:text;"></textarea>
     </div>
   </div>
 
@@ -385,7 +385,7 @@
   }
 
   function updateSharePreview() {
-    $("sharePreview").textContent = buildShareText();
+    $("sharePreview").value = buildShareText();
   }
 
   function showComposer(show) {
@@ -467,18 +467,18 @@
     showComposer(true);
   });
 
-  $("btnCopyMsg").addEventListener("click", async () => {
-    const txt = buildShareText();
-    try {
-      await navigator.clipboard.writeText(txt);
-      $("toast").textContent = "✅ 복사 완료! 카톡이나 문자에 그대로 붙여넣으세요.";
-    } catch (_) {
-      const ta = document.createElement("textarea");
-      ta.value = txt; document.body.appendChild(ta); ta.select();
-      document.execCommand("copy"); document.body.removeChild(ta);
-      $("toast").textContent = "✅ 복사 완료! 카톡이나 문자에 그대로 붙여넣으세요.";
-    }
-    setTimeout(() => { $("toast").textContent = ""; }, 3500);
+  $("btnCopyMsg").addEventListener("click", () => {
+    const box = $("sharePreview");
+    box.value = buildShareText();
+    box.focus();
+    box.select();
+    box.setSelectionRange(0, box.value.length);
+    let ok = false;
+    try { ok = document.execCommand("copy"); } catch (_) {}
+    $("toast").textContent = ok
+      ? "✅ 복사 완료! 카톡이나 문자에 그대로 붙여넣으세요."
+      : "아래 칸을 길게 눌러 ‘복사’를 선택해 주세요!";
+    setTimeout(() => { $("toast").textContent = ""; }, 4000);
   });
 
   // Canvas snow + golden confetti bursts

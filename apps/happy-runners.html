@@ -1,0 +1,735 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HAPPY RUNNERS 회비 장부</title>
+<style>
+  :root {
+    --ground: #F6F7F9;
+    --card: #FFFFFF;
+    --fill: #F1F3F5;
+    --text: #111214;
+    --quiet: #666C75;
+    --faint: #989FA9;
+    --key: #111214;
+    --on-key: #FFFFFF;
+    --green: #167A4B;
+    --red: #D9382E;
+    --amber: #C97A00;
+    --blue: #225FCC;
+    --radius-card: 20px;
+    --radius-in: 12px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ground: #101114;
+      --card: #1B1D22;
+      --fill: rgb(255 255 255 / .08);
+      --text: #F4F5F7;
+      --quiet: #B4B9C3;
+      --faint: #7E8490;
+      --key: #F4F5F7;
+      --on-key: #111214;
+      --green: #38C97F;
+      --red: #FF6B61;
+      --amber: #FFB020;
+      --blue: #6EA1FF;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--ground);
+    color: var(--text);
+    font-family: Pretendard, system-ui, -apple-system, sans-serif;
+    font-size: 15px;
+    line-height: 1.4;
+    font-variant-numeric: tabular-nums;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    -webkit-tap-highlight-color: transparent;
+    padding-bottom: calc(env(safe-area-inset-bottom) + 28px);
+  }
+  .glyph { width: 20px; height: 20px; flex-shrink: 0; fill: none; stroke: currentColor; }
+  .app {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 2px;
+  }
+  .topbar h1 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .card {
+    background: var(--card);
+    border-radius: var(--radius-card);
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .hero {
+    background: linear-gradient(135deg, #102A43 0%, #1D4E89 55%, #0F3460 100%);
+    color: #FFFFFF;
+    overflow: hidden;
+  }
+  .hero .quiet { color: rgb(255 255 255 / .76); }
+  .hero-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .big-num {
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+    margin-top: 2px;
+  }
+  .hero-btn {
+    appearance: none;
+    border: 0;
+    background: #FFFFFF;
+    color: #111214;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 0 14px;
+    min-height: 40px;
+    border-radius: 999px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: transform 120ms ease-out;
+    white-space: nowrap;
+  }
+  .hero-btn:active { transform: scale(.96); }
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .hero-stat {
+    background: rgb(255 255 255 / .12);
+    border-radius: var(--radius-in);
+    padding: 10px 12px;
+  }
+  .hero-stat .lbl { font-size: 12px; color: rgb(255 255 255 / .74); }
+  .hero-stat .val { font-size: 17px; font-weight: 700; margin-top: 2px; }
+
+  .section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .section-head h2 { margin: 0; font-size: 16px; font-weight: 700; }
+  .quiet { color: var(--quiet); font-size: 13px; }
+  .faint { color: var(--faint); font-size: 12px; }
+
+  .btn {
+    appearance: none;
+    border: 0;
+    background: var(--key);
+    color: var(--on-key);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    min-height: 44px;
+    padding: 0 16px;
+    border-radius: var(--radius-in);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: transform 120ms ease-out;
+  }
+  .btn:active { transform: scale(.97); }
+  .btn.small { min-height: 40px; padding: 0 12px; font-size: 13px; border-radius: 999px; }
+  .btn.soft { background: var(--fill); color: var(--text); }
+  .btn.danger { background: var(--red); color: #FFFFFF; }
+  .btn.full { width: 100%; }
+
+  .icon-btn {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    color: var(--text);
+    width: 40px;
+    height: 40px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+  .icon-btn:active { transform: scale(.92); }
+
+  .chips {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    min-width: 0;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+  }
+  .chips::-webkit-scrollbar { display: none; }
+  .chip {
+    appearance: none;
+    border: 0;
+    background: var(--fill);
+    color: var(--text);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 0 14px;
+    min-height: 40px;
+    border-radius: 999px;
+    white-space: nowrap;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: transform 120ms ease-out;
+  }
+  .chip:active { transform: scale(.96); }
+  .chip.active { background: var(--key); color: var(--on-key); }
+
+  .input, .select {
+    appearance: none;
+    width: 100%;
+    border: 0;
+    background: var(--fill);
+    color: var(--text);
+    font: inherit;
+    font-size: 15px;
+    min-height: 44px;
+    padding: 10px 12px;
+    border-radius: var(--radius-in);
+  }
+  .input:focus, .select:focus { outline: 2px solid var(--key); outline-offset: -2px; }
+
+  .search-wrap { position: relative; }
+  .search-wrap .glyph {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--quiet);
+    pointer-events: none;
+  }
+  .search-wrap .input { padding-left: 40px; }
+
+  .list { display: flex; flex-direction: column; gap: 4px; }
+  .tx-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 54px;
+    padding: 9px 4px;
+    border-radius: var(--radius-in);
+    cursor: pointer;
+    transition: transform 120ms ease-out;
+  }
+  .tx-row:active { transform: scale(.985); }
+  .tx-date {
+    width: 46px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--quiet);
+    flex-shrink: 0;
+  }
+  .tx-main { flex: 1; min-width: 0; }
+  .tx-title { font-size: 15px; font-weight: 500; }
+  .tx-sub { font-size: 12px; color: var(--quiet); margin-top: 2px; display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  .tx-amt-col { text-align: right; flex-shrink: 0; }
+  .tx-amt { font-size: 15px; font-weight: 700; }
+  .tx-amt.in { color: var(--green); }
+  .tx-amt.out { color: var(--text); }
+  .tx-bal { font-size: 11px; color: var(--quiet); margin-top: 1px; }
+
+  .cat-bar-row { display: flex; flex-direction: column; gap: 4px; }
+  .cat-bar-top { display: flex; justify-content: space-between; font-size: 13px; }
+  .bar-track { height: 7px; border-radius: 999px; background: var(--fill); overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 999px; transform-origin: left center; }
+  .bar-fill.in { background: var(--green); }
+  .bar-fill.out { background: var(--blue); }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr; gap: 14px; }
+  @media (min-width: 760px) { .grid-2 { grid-template-columns: 1fr 1fr; } }
+
+  .field-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .field { display: flex; flex-direction: column; gap: 5px; }
+  .field.span-2 { grid-column: span 2; }
+  .field label { font-size: 12px; font-weight: 600; color: var(--quiet); }
+
+  .sheet-bg {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgb(0 0 0 / .45);
+    z-index: 50;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 12px;
+  }
+  .sheet-bg.open { display: flex; }
+  .sheet {
+    width: 100%;
+    max-width: 520px;
+    max-height: 88vh;
+    overflow-y: auto;
+    background: var(--card);
+    border-radius: 24px;
+    padding: 20px;
+    box-shadow: 0 8px 28px rgb(0 0 0 / .14);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .ask-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    text-decoration: none;
+    color: var(--text);
+    background: var(--fill);
+    border-radius: var(--radius-in);
+    padding: 12px 14px;
+    min-height: 48px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .notice {
+    font-size: 12px;
+    color: var(--quiet);
+    line-height: 1.45;
+  }
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(env(safe-area-inset-bottom) + 18px);
+    transform: translateX(-50%);
+    background: var(--key);
+    color: var(--on-key);
+    padding: 10px 16px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 160ms ease-out;
+    z-index: 60;
+  }
+  .toast.show { opacity: 1; }
+  .empty { text-align: center; padding: 20px 0; color: var(--quiet); font-size: 14px; }
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="glyph-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="glyph-minus" viewBox="0 0 24 24"><path d="M5 12h14" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="glyph-x" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="glyph-check" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="glyph-chevron-left" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="glyph-chevron-right" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="glyph-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="glyph-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="glyph-pencil" viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4L16.5 3.5z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="glyph-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="glyph-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" stroke-width="2"/><path d="M20 20l-4-4" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="glyph-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke-width="2"/><circle cx="12" cy="12" r="5" stroke-width="2"/><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="glyph-home" viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1v-9.5z" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="glyph-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke-width="2"/><path d="M8.5 12.5l2.5 2.5 4.5-5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="glyph-shopping-bag" viewBox="0 0 24 24"><path d="M6 7h12l1 13H5L6 7z" stroke-width="2" stroke-linejoin="round"/><path d="M9 7a3 3 0 016 0" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="glyph-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.5-7 10-7 10z" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="glyph-utensils" viewBox="0 0 24 24"><path d="M7 3v8M5 3v4a2 2 0 004 0V3M7 11v10M17 3v18M17 3c2 2 2 6 0 8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="glyph-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2" stroke-width="2"/><path d="M8 11V7a4 4 0 018 0v4" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="glyph-download" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 20h14" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="glyph-upload" viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5M5 20h14" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+<div style="max-width:960px;margin:0 auto;padding:10px 16px 0;">
+  <a href="../index.html" style="display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--quiet);font-size:13px;font-weight:600;min-height:36px;">
+    <svg class="glyph" style="width:16px;height:16px;"><use href="#glyph-arrow-left"></use></svg>
+    dreamofmylife 홈으로
+  </a>
+</div>
+<div class="app">
+  <header class="topbar">
+    <h1>HAPPY RUNNERS 회비 장부</h1>
+    <button class="btn small" type="button" id="openAddBtn">
+      <svg class="glyph" style="width:16px;height:16px;"><use href="#glyph-plus"></use></svg>
+      내역 추가
+    </button>
+  </header>
+
+  <section class="card hero">
+    <div class="hero-top">
+      <div>
+        <div class="quiet" id="balSub">현재 잔액 (기초 잔액 $0 기준)</div>
+        <div class="big-num" id="heroBal">$0</div>
+      </div>
+      <button class="hero-btn" type="button" id="openOpeningBtn">
+        <svg class="glyph" style="width:16px;height:16px;"><use href="#glyph-pencil"></use></svg>
+        기초 잔액
+      </button>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="lbl">총 수입</div>
+        <div class="val" id="heroIn">$0</div>
+      </div>
+      <div class="hero-stat">
+        <div class="lbl">총 지출</div>
+        <div class="val" id="heroOut">$0</div>
+      </div>
+      <div class="hero-stat">
+        <div class="lbl">거래 건수</div>
+        <div class="val" id="heroCount">0건</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="grid-2">
+    <section class="card">
+      <div class="section-head"><h2>수입 · 지출 항목별</h2><span class="quiet">자동 집계</span></div>
+      <div id="catSummary" style="display:flex;flex-direction:column;gap:10px;"></div>
+    </section>
+
+    <section class="card">
+      <div class="section-head"><h2>장부 안내 · 내보내기</h2></div>
+      <div class="notice">
+        공개 저장소 보호를 위해 기본 화면은 빈 장부로 시작합니다. dreamofmylife 홈의 '백업 불러오기'로 기존 거래 내역(.json)을 불러오거나 '+ 내역 추가'로 바로 입력하세요.
+      </div>
+      <a class="ask-link" href="../index.html#backup">
+        <span>최신 장부를 엑셀로 받아보기</span>
+        <svg class="glyph"><use href="#glyph-arrow-right"></use></svg>
+      </a>
+    </section>
+  </div>
+
+  <section class="card">
+    <div class="section-head">
+      <h2>입출고 내역</h2>
+      <span class="quiet" id="shownCount">0건</span>
+    </div>
+    <div class="search-wrap">
+      <svg class="glyph"><use href="#glyph-search"></use></svg>
+      <input class="input" type="search" id="searchInput" placeholder="이름, 내용, 메모 검색">
+    </div>
+    <div class="chips" id="filterChips"></div>
+    <div class="list" id="txList"></div>
+  </section>
+</div>
+
+<!-- 시트: 내역 추가/수정 -->
+<div class="sheet-bg" id="sheetTx">
+  <div class="sheet">
+    <div class="section-head">
+      <h2 id="txSheetTitle">새 내역 추가</h2>
+      <button class="icon-btn" type="button" data-close="sheetTx" aria-label="닫기"><svg class="glyph"><use href="#glyph-x"></use></svg></button>
+    </div>
+    <input type="hidden" id="txId">
+    <div class="field-grid">
+      <div class="field">
+        <label for="txType">입출 구분</label>
+        <select class="select" id="txType">
+          <option value="in">수입 (+)</option>
+          <option value="out">지출 (-)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="txCat">분류</label>
+        <select class="select" id="txCat">
+          <option value="도네이션">도네이션</option>
+          <option value="회비">회비</option>
+          <option value="수입">수입(라플·기타)</option>
+          <option value="당번">당번(커피·식사)</option>
+          <option value="지출">지출(행사·선물)</option>
+          <option value="MISC">MISC</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="txDate">날짜</label>
+        <input class="input" type="date" id="txDate">
+      </div>
+      <div class="field">
+        <label for="txAmt">금액 ($)</label>
+        <input class="input" type="number" step="0.01" id="txAmt" placeholder="0">
+      </div>
+      <div class="field span-2">
+        <label for="txDesc">내용</label>
+        <input class="input" id="txDesc" placeholder="예: 회원 회비, 커피/간식, 송년회 등">
+      </div>
+      <div class="field span-2">
+        <label for="txNote">비고 / 메모</label>
+        <input class="input" id="txNote" placeholder="참고 사항 (선택)">
+      </div>
+    </div>
+    <button class="btn full" type="button" id="saveTxBtn">저장하기</button>
+    <button class="btn danger full" type="button" id="deleteTxBtn" style="display:none;">이 내역 삭제</button>
+  </div>
+</div>
+
+<!-- 시트: 기초 잔액 -->
+<div class="sheet-bg" id="sheetOpening">
+  <div class="sheet">
+    <div class="section-head">
+      <h2>기초 잔액 설정</h2>
+      <button class="icon-btn" type="button" data-close="sheetOpening" aria-label="닫기"><svg class="glyph"><use href="#glyph-x"></use></svg></button>
+    </div>
+    <div class="notice">2026-11-01 이전부터 이월된 금액을 넣으면 현재 잔액과 모든 행의 누적 잔액이 자동으로 다시 계산됩니다.</div>
+    <div class="field">
+      <label for="openingInput">기초 잔액 ($)</label>
+      <input class="input" type="number" step="0.01" id="openingInput" placeholder="0">
+    </div>
+    <button class="btn full" type="button" id="saveOpeningBtn">적용하기</button>
+  </div>
+</div>
+
+<div class="toast" id="toast">저장됐어요</div>
+
+<script>
+(function () {
+  const SEED_TX = [];
+
+  let activeFilter = "전체";
+  let query = "";
+
+  function lsGet(k) { try { return localStorage.getItem(k); } catch (_) { return null; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (_) {} }
+  function lsKeys(prefix) {
+    const out = [];
+    try {
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (k && k.startsWith(prefix)) out.push(k);
+      }
+    } catch (_) {}
+    return out;
+  }
+  function fmtMoney(n) {
+    const sign = n < 0 ? "-" : "";
+    const abs = Math.abs(Number(n) || 0);
+    return sign + "$" + (Number.isInteger(abs) ? abs.toLocaleString("en-US") : abs.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
+  }
+  function fmtShortDate(iso) {
+    if (!iso || iso.length < 10) return iso || "";
+    const [, m, d] = iso.split("-");
+    return `${Number(m)}/${Number(d)}`;
+  }
+  function esc(s) {
+    return String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  }
+  function toast(msg) {
+    const el = document.getElementById("toast");
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(toast._t);
+    toast._t = setTimeout(() => el.classList.remove("show"), 1500);
+  }
+  function todayIso() {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  }
+
+  function getOpening() {
+    const v = lsGet("hr:opening");
+    return v !== null && v !== "" && !isNaN(Number(v)) ? Number(v) : 0;
+  }
+
+  function getTransactions() {
+    const map = new Map();
+    SEED_TX.forEach(t => map.set(t.id, t));
+    lsKeys("hr:tx:").forEach(k => {
+      const id = k.slice(6);
+      const raw = lsGet(k);
+      if (raw === "__deleted__") map.delete(id);
+      else if (raw) {
+        try { map.set(id, JSON.parse(raw)); } catch (_) {}
+      }
+    });
+    const arr = Array.from(map.values()).sort((a, b) => {
+      const c = (a.date || "").localeCompare(b.date || "");
+      return c !== 0 ? c : (a.id || "").localeCompare(b.id || "");
+    });
+    let bal = getOpening();
+    return arr.map(t => {
+      const amt = Number(t.amount) || 0;
+      bal += t.type === "in" ? amt : -amt;
+      return { ...t, amount: amt, balance: bal };
+    });
+  }
+
+  function render() {
+    const opening = getOpening();
+    const list = getTransactions();
+    const totalIn = list.filter(t => t.type === "in").reduce((s, t) => s + t.amount, 0);
+    const totalOut = list.filter(t => t.type === "out").reduce((s, t) => s + t.amount, 0);
+    const curBal = opening + totalIn - totalOut;
+
+    document.getElementById("balSub").textContent = opening ? `현재 잔액 (기초 잔액 ${fmtMoney(opening)} 포함)` : "현재 잔액 (11/1 이전 기초 잔액 미설정)";
+    document.getElementById("heroBal").textContent = fmtMoney(curBal);
+    document.getElementById("heroIn").textContent = fmtMoney(totalIn);
+    document.getElementById("heroOut").textContent = fmtMoney(totalOut);
+    document.getElementById("heroCount").textContent = `${list.length}건`;
+
+    // 분류별 집계
+    const catMap = new Map();
+    list.forEach(t => {
+      const key = `${t.type}:${t.cat}`;
+      catMap.set(key, { type: t.type, cat: t.cat, sum: (catMap.get(key)?.sum || 0) + t.amount });
+    });
+    const catRows = Array.from(catMap.values()).sort((a, b) => b.sum - a.sum);
+    const maxSum = Math.max(1, ...catRows.map(r => r.sum));
+    document.getElementById("catSummary").innerHTML = catRows.length
+      ? catRows.map(r => `<div class="cat-bar-row">
+          <div class="cat-bar-top">
+            <span>${r.type === "in" ? "+" : "-"} ${esc(r.cat)}</span>
+            <strong>${fmtMoney(r.sum)}</strong>
+          </div>
+          <div class="bar-track"><div class="bar-fill ${r.type}" style="transform:scaleX(${r.sum / maxSum})"></div></div>
+        </div>`).join("")
+      : '<div class="empty">내역이 없어요</div>';
+
+    // 필터 칩
+    const chips = ["전체", "수입", "지출", "도네이션", "회비", "당번", "MISC"];
+    document.getElementById("filterChips").innerHTML = chips.map(c =>
+      `<button class="chip ${activeFilter === c ? "active" : ""}" type="button" data-filter="${c}">${c}</button>`
+    ).join("");
+
+    // 검색 + 필터 적용 (최신순 표시)
+    const q = query.trim().toLowerCase();
+    const filtered = list.slice().reverse().filter(t => {
+      if (activeFilter === "수입" && t.type !== "in") return false;
+      if (activeFilter === "지출" && t.type !== "out") return false;
+      if (["도네이션", "회비", "당번", "MISC"].includes(activeFilter) && t.cat !== activeFilter) return false;
+      if (q) {
+        const hay = `${t.desc} ${t.cat} ${t.note} ${t.date}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+    document.getElementById("shownCount").textContent = `${filtered.length}건`;
+    document.getElementById("txList").innerHTML = filtered.length
+      ? filtered.map(t => `<div class="tx-row" data-edit="${esc(t.id)}">
+          <div class="tx-date">${fmtShortDate(t.date)}</div>
+          <div class="tx-main">
+            <div class="tx-title">${esc(t.desc)}</div>
+            <div class="tx-sub"><span>${esc(t.cat)}</span>${t.note ? `<span>· ${esc(t.note)}</span>` : ""}</div>
+          </div>
+          <div class="tx-amt-col">
+            <div class="tx-amt ${t.type}">${t.type === "in" ? "+" : "-"}${fmtMoney(t.amount)}</div>
+            <div class="tx-bal">잔액 ${fmtMoney(t.balance)}</div>
+          </div>
+        </div>`).join("")
+      : '<div class="empty">조건에 맞는 내역이 없어요</div>';
+  }
+
+  function openSheet(id) { document.getElementById(id).classList.add("open"); }
+  function closeSheet(id) { document.getElementById(id).classList.remove("open"); }
+
+  function openNewTx() {
+    document.getElementById("txSheetTitle").textContent = "새 내역 추가";
+    document.getElementById("txId").value = "";
+    document.getElementById("txType").value = "in";
+    document.getElementById("txCat").value = "회비";
+    document.getElementById("txDate").value = todayIso();
+    document.getElementById("txAmt").value = "";
+    document.getElementById("txDesc").value = "";
+    document.getElementById("txNote").value = "";
+    document.getElementById("deleteTxBtn").style.display = "none";
+    openSheet("sheetTx");
+  }
+
+  function openEditTx(id) {
+    const t = getTransactions().find(x => x.id === id);
+    if (!t) return;
+    document.getElementById("txSheetTitle").textContent = "내역 수정";
+    document.getElementById("txId").value = t.id;
+    document.getElementById("txType").value = t.type;
+    document.getElementById("txCat").value = t.cat;
+    document.getElementById("txDate").value = t.date;
+    document.getElementById("txAmt").value = t.amount;
+    document.getElementById("txDesc").value = t.desc;
+    document.getElementById("txNote").value = t.note || "";
+    document.getElementById("deleteTxBtn").style.display = "inline-flex";
+    openSheet("sheetTx");
+  }
+
+  document.getElementById("openAddBtn").onclick = openNewTx;
+  document.getElementById("openOpeningBtn").onclick = () => {
+    document.getElementById("openingInput").value = getOpening() || "";
+    openSheet("sheetOpening");
+  };
+  document.getElementById("saveOpeningBtn").onclick = () => {
+    const v = document.getElementById("openingInput").value;
+    lsSet("hr:opening", v === "" ? "0" : String(Number(v) || 0));
+    closeSheet("sheetOpening");
+    toast("기초 잔액을 반영했어요");
+    render();
+  };
+
+  document.getElementById("saveTxBtn").onclick = () => {
+    const desc = document.getElementById("txDesc").value.trim();
+    const amount = Number(document.getElementById("txAmt").value);
+    if (!desc || !amount || amount <= 0) return;
+    const id = document.getElementById("txId").value || ("hr-" + Date.now());
+    lsSet("hr:tx:" + id, JSON.stringify({
+      id,
+      date: document.getElementById("txDate").value || todayIso(),
+      type: document.getElementById("txType").value,
+      cat: document.getElementById("txCat").value,
+      desc,
+      amount,
+      note: document.getElementById("txNote").value.trim()
+    }));
+    closeSheet("sheetTx");
+    toast("저장했어요");
+    render();
+  };
+
+  document.getElementById("deleteTxBtn").onclick = () => {
+    const id = document.getElementById("txId").value;
+    if (!id) return;
+    lsSet("hr:tx:" + id, "__deleted__");
+    closeSheet("sheetTx");
+    toast("내역을 삭제했어요");
+    render();
+  };
+
+  document.getElementById("searchInput").oninput = (e) => {
+    query = e.target.value || "";
+    render();
+  };
+
+  document.querySelectorAll("[data-close]").forEach(b => b.onclick = () => closeSheet(b.dataset.close));
+  document.querySelectorAll(".sheet-bg").forEach(bg => {
+    bg.addEventListener("click", e => { if (e.target === bg) bg.classList.remove("open"); });
+  });
+  document.body.addEventListener("click", (e) => {
+    const f = e.target.closest("[data-filter]");
+    if (f) { activeFilter = f.dataset.filter; render(); return; }
+    const row = e.target.closest("[data-edit]");
+    if (row) { openEditTx(row.dataset.edit); }
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

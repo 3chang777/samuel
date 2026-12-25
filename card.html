@@ -1302,11 +1302,11 @@
 
   const foilParts = (() => {
     const rnd = mulberry32(777); const arr = [];
-    for (let i = 0; i < 150; i++) {
+    for (let i = 0; i < 170; i++) {
       arr.push({
         ang: -Math.PI / 2 + (rnd() - 0.5) * Math.PI * 1.85,
         spd: 0.55 + rnd() * 0.95,
-        size: 8 + rnd() * 14,
+        size: 9 + rnd() * 15,
         rot0: rnd() * 6.28, rotSp: (rnd() - 0.5) * 10,
         type: i % 2, shape: i % 3, delay: rnd() * 0.12,
         sw: rnd() * 2.2
@@ -1377,7 +1377,7 @@
     for (const p of foilParts) {
       const age = t - T_FOIL - p.delay;
       if (age < 0) continue;
-      const fade = age < 2.5 ? 1 : Math.max(0, 1 - (age - 2.5) / 1.1);
+      const fade = age < 3.0 ? 1 : Math.max(0, 1 - (age - 3.0) / 2.1);
       if (fade <= 0) continue;
       const vx = Math.cos(p.ang) * p.spd * 300, vy = Math.sin(p.ang) * p.spd * 300;
       const x = 360 + vx * age * (1 - 0.10 * age) + Math.sin(age * 3 + p.sw) * 14;
@@ -1449,7 +1449,7 @@
 
   function drawTitle(t) {
     const cm = CONTENT[state.lang][state.mode].comic;
-    const a = easeOutCubic(seg(t, 0.05, 0.7));
+    const a = easeOutCubic(seg(t, 0.05, 0.7)) * (1 - seg(t, 6.85, 7.15));
     if (a <= 0) return;
     g2.save();
     g2.globalAlpha = a;

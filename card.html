@@ -1529,27 +1529,27 @@
 
   function drawPhotoHero() {
     const th = THEME[state.mode];
-    const r = 152;
+    const r = 142;
     g2.fillStyle = "rgba(110,70,45,0.18)";
     g2.beginPath(); g2.ellipse(0, r + 64, r * 0.86, 24, 0, 0, Math.PI * 2); g2.fill();
-    softBlob(g2, 0, -30, r + 70, th.haloRgb, 0.5);
+    softBlob(g2, 0, 0, r + 70, th.haloRgb, 0.5);
     const im = state.photoImg;
     g2.save();
-    g2.beginPath(); g2.arc(0, -30, r, 0, Math.PI * 2); g2.clip();
+    g2.beginPath(); g2.arc(0, 0, r, 0, Math.PI * 2); g2.clip();
     const side = Math.min(im.naturalWidth || im.width, im.naturalHeight || im.height) || 1;
     const sx = ((im.naturalWidth || im.width) - side) / 2;
     const sy = ((im.naturalHeight || im.height) - side) / 2;
-    try { g2.drawImage(im, sx, sy, side, side, -r, -30 - r, r * 2, r * 2); }
-    catch (_) { g2.fillStyle = "#F3DCC8"; g2.fillRect(-r, -30 - r, r * 2, r * 2); }
+    try { g2.drawImage(im, sx, sy, side, side, -r, -r, r * 2, r * 2); }
+    catch (_) { g2.fillStyle = "#F3DCC8"; g2.fillRect(-r, -r, r * 2, r * 2); }
     // soft watercolor wash over photo edges
-    const rg = g2.createRadialGradient(0, -30, r * 0.72, 0, -30, r);
+    const rg = g2.createRadialGradient(0, 0, r * 0.72, 0, 0, r);
     rg.addColorStop(0, "rgba(255,242,228,0)"); rg.addColorStop(1, "rgba(255,242,228,0.55)");
-    g2.fillStyle = rg; g2.fillRect(-r, -30 - r, r * 2, r * 2);
+    g2.fillStyle = rg; g2.fillRect(-r, -r, r * 2, r * 2);
     g2.restore();
     g2.strokeStyle = "#FFFDF7"; g2.lineWidth = 18;
-    g2.beginPath(); g2.arc(0, -30, r + 9, 0, Math.PI * 2); g2.stroke();
+    g2.beginPath(); g2.arc(0, 0, r + 9, 0, Math.PI * 2); g2.stroke();
     g2.strokeStyle = th.frame; g2.lineWidth = 4;
-    g2.beginPath(); g2.arc(0, -30, r + 18, 0, Math.PI * 2); g2.stroke();
+    g2.beginPath(); g2.arc(0, 0, r + 18, 0, Math.PI * 2); g2.stroke();
   }
 
   function drawDefaultHero(t, bowAmt) {
@@ -1636,7 +1636,7 @@
     if (!state.hat || t < T_HAT) return;
     const hp = seg(t, T_HAT, T_HAT + 0.6);
     const drop = (1 - easeOutBounce(hp)) * -230;
-    const baseY = state.photoImg ? -182 : -138;
+    const baseY = state.photoImg ? -142 : -138;
     g2.save();
     g2.translate(0, baseY + drop + 8);
     const wig = hp < 1 ? Math.sin(hp * Math.PI * 2) * 0.045 : 0;
@@ -1760,8 +1760,8 @@
     c.font = opts.font;
     let w = 0;
     for (const l of lines) w = Math.max(w, c.measureText(l).width);
-    const rx = Math.max(160, w / 2 + 78);
-    const ry = Math.max(98, (lines.length * opts.lineH) / 2 + 62);
+    const rx = Math.max(150, w / 2 + 72);
+    const ry = Math.max(88, (lines.length * opts.lineH) / 2 + 54);
     const ax = opts.tail ? opts.tail.x : cx, ay = opts.tail ? opts.tail.y : (cy + ry * 0.8);
     c.translate(ax, ay); c.scale(opts.scale, opts.scale); c.rotate(opts.rot || 0); c.translate(-ax, -ay);
 
@@ -1798,7 +1798,7 @@
     // tail
     if (opts.tail) {
       const tx = opts.tail.x, ty = opts.tail.y;
-      const baseY = cy + ry * 0.74;
+      const baseY = cy + ry * 0.72;
       c.beginPath(); c.moveTo(cx - 24, baseY); c.lineTo(cx + 24, baseY); c.lineTo(tx, ty); c.closePath();
       c.fillStyle = "#F6B93B"; c.fill();
       c.strokeStyle = "#C0392B"; c.lineWidth = 5; c.lineJoin = "round"; c.stroke();
@@ -1814,7 +1814,7 @@
 
   function drawBubbles(t) {
     const cm = CONTENT[state.lang][state.mode].comic;
-    const tailY = state.photoImg ? 304 : 336;
+    const tailY = state.photoImg ? 328 : 336;
     const ink = "#4A3A2C";
 
     // Bubble 1: pop-out exclamation (2.05 – 3.25)
@@ -1856,9 +1856,9 @@
       g2.font = `800 ${fs}px ${FONT_ROUND}`;
       while (fs > 26 && g2.measureText(txt).width > 400) { fs -= 2; g2.font = `800 ${fs}px ${FONT_ROUND}`; }
       const lines = wrapText(txt, 430);
-      drawBurstBubble(CW / 2, 192, lines, {
+      drawBurstBubble(CW / 2, 166, lines, {
         font: `800 ${fs}px ${FONT_ROUND}`, lineH: fs + 10,
-        scale: sc, rot, tail: { x: CW / 2, y: tailY + 6 }
+        scale: sc, rot, tail: { x: CW / 2 + 76, y: tailY + 2 }
       });
     }
   }

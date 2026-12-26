@@ -2,7 +2,7 @@
  * 오프라인 기본 열람용 캐시 + 새 버전 배포 시 "새 버전이 있어요 · 새로고침" 안내 지원.
  * 파일을 수정해 새로 배포할 때는 아래 CACHE_VERSION 을 올려 주세요 (예: kbf-v2).
  */
-var CACHE_VERSION = "kbf-v1";
+var CACHE_VERSION = "kbf-v2";
 var PRECACHE = [
   "./",
   "./index.html",
